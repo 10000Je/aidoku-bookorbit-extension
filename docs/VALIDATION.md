@@ -1,6 +1,6 @@
 # 검증 결과
 
-실행일: **2026-12-18 KST**. 현재 산출물은 **소스 버전 6**이며 Windows 네이티브 도구 체인과 Antigravity 워크플로 전환 후 `res/source.json`의 버전만 6으로 올렸다(Rust 소스 `src/` 및 기능·API 계약은 버전 5와 동일). Rust 49개·Python 14개 테스트, 전체 SDK/Wasm release 빌드, 패키징과 CLI 검증을 통과했다. 실제 서버 확인과 아이폰 실기기 확인은 미실행이며, 이전 버전의 실기기 보고·배포 결과는 아래에 별도로 기록한다.
+실행일: **2026-12-18 KST** (사용자 실기기 동작 확인: **2026-12-19 KST**). 현재 산출물은 **소스 버전 6**이며 Windows 네이티브 도구 체인과 Antigravity 워크플로 전환 후 `res/source.json`의 버전만 6으로 올렸다(Rust 소스 `src/` 및 기능·API 계약은 버전 5와 동일). Rust 49개·Python 14개 테스트, 전체 SDK/Wasm release 빌드, 패키징과 CLI 검증을 통과했고 `v6` Release 게시 및 GitHub Pages 배포·공개 파일 검증을 완료했다. 2026-12-19 KST 사용자 보고로 Aidoku에서 버전 6 업데이트 및 정상 동작을 확인했으며, 개발 환경의 직접 실서버 점검은 미실행이다. 이전 버전의 실기기 보고·배포 결과는 아래에 별도로 기록한다.
 
 ## Windows 네이티브·Antigravity 전환 검증 (버전 6)
 
@@ -15,7 +15,8 @@
 | Wasm·패키지 일치 | PASS | `Payload/main.wasm`과 release Wasm 바이트 일치, `aidoku verify` 전 항목 `yes` |
 | POSIX 셸 문법·줄바꿈 | PASS | `sh -n scripts/validate.sh`, `sh -n scripts/build_source_list.sh`, `.sh` LF 및 `.ps1` 순수 ASCII/CRLF 확인 |
 | 자격 증명 없는 probe 실행 | SKIP 확인 | 환경 변수 미설정 상태에서 `python scripts/probe_bookorbit.py` 종료 코드 2 (`SKIP`) |
-| 실제 서버·아이폰 실기기 | 미실행 | 자격 증명을 사용하는 실제 서버 점검 및 실기기 확인은 수행하지 않음 |
+| 개발 환경 실제 서버 점검 | 미실행 | 자격 증명을 사용하는 개발 환경 직접 서버 점검은 수행하지 않음 |
+| 사용자 Aidoku 실기기 확인 (버전 6) | PASS (사용자 보고) | 2026-12-19 KST, GitHub Pages 목록으로 버전 6 업데이트 후 정상 동작 보고(직접 수집한 기기·서버 로그 없음) |
 
 버전 6 Windows 네이티브 빌드 산출물(`package.aix` **198,099바이트**, release Wasm **538,055바이트**; `package.aix` SHA-256은 재패키징 시 ZIP 타임스탬프에 따라 달라질 수 있음):
 
@@ -24,7 +25,7 @@
 
 ## 버전 6 배포 결과
 
-실행일: **2026-12-18 KST**. `main`의 `d8e528c` 커밋을 푸시하고 [v6 정식 Release](https://github.com/10000Je/aidoku-bookorbit-extension/releases/tag/v6)에 검증된 `package.aix`를 첨부했다. 실제 서버 점검과 아이폰 실기기 확인은 미실행(사용자 테스트 대기)이며 통과로 보고하지 않는다.
+실행일: **2026-12-18 KST** (사용자 확인: **2026-12-19 KST**). `main`의 `d8e528c` 커밋을 푸시하고 [v6 정식 Release](https://github.com/10000Je/aidoku-bookorbit-extension/releases/tag/v6)에 검증된 `package.aix`를 첨부했다. 2026-12-19 KST 사용자 보고로 Aidoku 버전 6 업데이트 및 정상 동작을 확인했으며, 개발 환경의 직접 실서버 점검은 미실행이다.
 
 | 검사 | 결과 | 범위 |
 |---|---|---|
@@ -33,6 +34,7 @@
 | 허용된 main 브랜치 수동 배포 | PASS | `gh workflow run pages.yml --ref main -f release_tag=v6`, [실행 50318304655](https://github.com/10000Je/aidoku-bookorbit-extension/actions/runs/50318304655)의 build·deploy 성공 |
 | 공개 소스 목록 | PASS | [index.min.json](https://10000je.github.io/aidoku-bookorbit-extension/index.min.json) HTTP 200 (313바이트), 목록 이름 `BookOrbit Sources`, 소스 이름 `BookOrbit`, version=6, 기존 ID 유지 |
 | 공개 AIX·아이콘 | PASS | 각 URL HTTP 200, Pages AIX = v6 Release AIX = 검증된 로컬 AIX(198,099바이트), 공개 아이콘 = 패키지 내부 아이콘(3,399바이트) |
+| Aidoku 버전 6 업데이트·동작 | PASS (사용자 보고) | 2026-12-19 KST, GitHub Pages 목록으로 버전 6 업데이트 후 정상 동작 보고 |
 
 ## 버전 5 직접 실행 결과
 

@@ -143,4 +143,4 @@ unset BOOKORBIT_API_KEY BOOKORBIT_URL
 
 Antigravity 워크스페이스에서는 루트의 [`AGENTS.md`](../AGENTS.md)가 프로젝트 규칙으로 자동 로드되며, `.agents/skills/` 아래에 검증·패키징(`validate-and-package`), 릴리스·Pages 배포(`release-and-pages`), 읽기 전용 서버 점검(`probe-bookorbit`) 스킬을 제공합니다.
 
-기존 버전 3은 `ffec300`, CB7 변경은 `22e00fe`, GitHub Pages 배포는 `372589d`, 버전 5 표시 이름·라이브러리 숨김은 `eb5d5c4`, 버전 5 배포 검증은 `1acc612` 커밋에 기록되어 있습니다. [초기 감사](INITIAL_AUDIT.md), [API 호환성](API_COMPATIBILITY.md), [검증 기록](VALIDATION.md)에서 설계 근거와 실행 결과를 확인할 수 있습니다.
+기존 버전 3은 `ffec300`, CB7 변경은 `22e00fe`, GitHub Pages 배포는 `372589d`, 버전 5 표시 이름·라이브러리 숨김은 `eb5d5c4`, 버전 5 배포 검증은 `1acc612`, Windows 네이티브·Antigravity 전환 및 버전 6은 `d8e528c`, 버전 6 배포 검증은 `cdbd371` 커밋에 기록되어 있습니다. [초기 감사](INITIAL_AUDIT.md), [API 호환성](API_COMPATIBILITY.md), [검증 기록](VALIDATION.md)에서 설계 근거와 실행 결과를 확인할 수 있습니다.
