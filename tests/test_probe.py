@@ -103,7 +103,7 @@ class ProbeTests(unittest.TestCase):
         opener.assert_not_called()
 
     def test_cb7_probe_checks_search_filter_and_first_last_images(self):
-        detail = json.loads((Path(__file__).parent / "fixtures/cb7-book-detail.json").read_text())
+        detail = json.loads((Path(__file__).parent / "fixtures/cb7-book-detail.json").read_text(encoding="utf-8"))
         client = Mock()
         client.request.side_effect = [
             {"version": "3.8.0"},

@@ -2,7 +2,7 @@
   "info": {
     "id": "ko.bookorbitprivate",
     "name": "BookOrbit",
-    "version": 5,
+    "version": 6,
     "minAppVersion": "0.8.3",
     "url": "https://github.com/bookorbit/bookorbit",
     "contentRating": 1,

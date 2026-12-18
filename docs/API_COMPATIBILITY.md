@@ -6,7 +6,7 @@
 
 - BookOrbit: [`v3.8.0`, `450c18e`](https://github.com/bookorbit/bookorbit/tree/450c18e2acf79ddd39b6dee022a523281448e5e6). 작업 공간에 보존된 공식 체크아웃의 컨트롤러·서비스·타입·키 정책을 직접 열람했다.
 - Aidoku Rust SDK: [`ae6485e`](https://github.com/Aidoku/aidoku-rs/tree/ae6485e3c14ecd1fd5497d170eae884c68d04a87), `aidoku` 0.3.0. `Cargo.toml`에서 revision을 고정하고 `Cargo.lock`을 유지한다. 이 revision이 원격 main의 최신 HEAD라고 단정하지 않는다.
-- CLI: 같은 Rust 저장소의 `aidoku-cli` 0.1.0 소스와 설치된 `package`, `verify`, `serve`, `build`의 `--help`를 확인했다. 설치 바이너리의 정확한 revision은 미확인이며 README의 재설치 명령은 SDK revision으로 고정했다. 별도 레거시 CLI 명령을 사용하지 않는다.
+- CLI: 같은 Rust 저장소의 `aidoku-cli` 0.1.0 소스와 설치된 `package`, `verify`, `serve`, `build`의 `--help`를 확인했다. 초기 WSL 바이너리는 정확한 빌드 revision이 미확인 상태였으나, [개발·배포 문서](DEVELOPMENT.md)의 설치 명령은 SDK revision(`ae6485e3c14ecd1fd5497d170eae884c68d04a87`)으로 고정했고 Windows 네이티브 환경에서는 해당 고정 revision으로 직접 설치·검증했다. 별도 레거시 CLI 명령을 사용하지 않는다.
 - 웹에서 BookOrbit main의 [도서 컨트롤러](https://github.com/bookorbit/bookorbit/blob/main/server/src/modules/book/book.controller.ts), [타입](https://github.com/bookorbit/bookorbit/blob/main/packages/types/src/book.ts), [키 문서](https://github.com/bookorbit/bookorbit/blob/main/docs/API_KEYS.md)도 보조 확인했다. 호환 기준은 위 고정 태그다.
 
 ## REST 계약

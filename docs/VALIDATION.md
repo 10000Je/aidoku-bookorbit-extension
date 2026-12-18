@@ -1,6 +1,26 @@
 # 검증 결과
 
-실행일: 2026-11-18 KST. 현재 산출물은 **소스 버전 5**이며 표시 이름 변경과 지원 파일이 없는 라이브러리 버튼 숨김을 적용했다. Rust 49개·Python 9개 테스트, 전체 SDK/Wasm release 빌드, 패키징과 CLI 검증을 통과했다. v5 Release 게시와 Pages 배포·공개 파일 검증도 완료했다. 실제 서버 확인은 미실행이며, 버전 5 아이폰 실기기 확인은 사용자 요청으로 생략했다. 이전 버전의 실기기 보고·배포 결과는 아래에 별도로 기록한다.
+실행일: **2026-12-18 KST**. 현재 산출물은 **소스 버전 6**이며 Windows 네이티브 도구 체인과 Antigravity 워크플로 전환 후 `res/source.json`의 버전만 6으로 올렸다(Rust 소스 `src/` 및 기능·API 계약은 버전 5와 동일). Rust 49개·Python 14개 테스트, 전체 SDK/Wasm release 빌드, 패키징과 CLI 검증을 통과했다. 실제 서버 확인과 아이폰 실기기 확인은 미실행이며, 이전 버전의 실기기 보고·배포 결과는 아래에 별도로 기록한다.
+
+## Windows 네이티브·Antigravity 전환 검증 (버전 6)
+
+실행일: **2026-12-18 KST**. Rust 소스(`src/`)와 기능·API 계약은 변경하지 않고 `res/source.json`의 `info.version`을 `6`으로 올린 뒤, Windows 11 네이티브 도구 체인(`rustc 1.100.1 (20ddd0171 2026-11-25)`, `cargo 1.100.1 (3acc79c0c 2026-11-05)`, `wasm32-unknown-unknown`, `x86_64-pc-windows-msvc`, 고정 `aidoku-cli` `ae6485e3c14ecd1fd5497d170eae884c68d04a87`, Python `3.13.7`) 및 PowerShell/Antigravity 워크플로를 검증했다.
+
+| 검사 | 결과 | 범위 |
+|---|---|---|
+| `powershell -ExecutionPolicy Bypass -File .\scripts\validate.ps1` | PASS | 형식·호스트 검사·Rust 49개·Python 14개·Wasm·패키징·`check_artifacts.py package`·`aidoku verify`, 종료 코드 0 |
+| `cargo test --locked` | PASS | Rust 49개: 클라이언트 47개, 리소스 2개 (Windows 호스트) |
+| Python unittest | PASS | 14개: probe 9개, 산출물 검증(`test_artifacts.py`) 5개, 실제 서버 연결 없음 |
+| `powershell -ExecutionPolicy Bypass -File .\scripts\build_source_list.ps1` | PASS | 로컬 버전 6 소스 목록·패키지 사본·아이콘 생성, ID·버전·AIX 바이트 일치 |
+| Wasm·패키지 일치 | PASS | `Payload/main.wasm`과 release Wasm 바이트 일치, `aidoku verify` 전 항목 `yes` |
+| POSIX 셸 문법·줄바꿈 | PASS | `sh -n scripts/validate.sh`, `sh -n scripts/build_source_list.sh`, `.sh` LF 및 `.ps1` 순수 ASCII/CRLF 확인 |
+| 자격 증명 없는 probe 실행 | SKIP 확인 | 환경 변수 미설정 상태에서 `python scripts/probe_bookorbit.py` 종료 코드 2 (`SKIP`) |
+| 실제 서버·아이폰 실기기 | 미실행 | 자격 증명을 사용하는 실제 서버 점검 및 실기기 확인은 수행하지 않음 |
+
+버전 6 Windows 네이티브 빌드 산출물(`package.aix` **198,099바이트**, release Wasm **538,055바이트**; `package.aix` SHA-256은 재패키징 시 ZIP 타임스탬프에 따라 달라질 수 있음):
+
+- 패키지 SHA-256: `919fa3cb521d419e3544def72f5cf097f720c560bcea00112aa2b676ec67e20c`
+- Wasm SHA-256: `0c37511e1dfe93902b63faea5f8d7b0b826e64e8869c89c95fbba356cb640f73`
 
 ## 버전 5 직접 실행 결과
 
