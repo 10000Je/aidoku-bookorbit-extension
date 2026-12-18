@@ -22,6 +22,18 @@
 - 패키지 SHA-256: `919fa3cb521d419e3544def72f5cf097f720c560bcea00112aa2b676ec67e20c`
 - Wasm SHA-256: `0c37511e1dfe93902b63faea5f8d7b0b826e64e8869c89c95fbba356cb640f73`
 
+## 버전 6 배포 결과
+
+실행일: **2026-12-18 KST**. `main`의 `d8e528c` 커밋을 푸시하고 [v6 정식 Release](https://github.com/10000Je/aidoku-bookorbit-extension/releases/tag/v6)에 검증된 `package.aix`를 첨부했다. 실제 서버 점검과 아이폰 실기기 확인은 미실행(사용자 테스트 대기)이며 통과로 보고하지 않는다.
+
+| 검사 | 결과 | 범위 |
+|---|---|---|
+| 릴리스 게시·첨부 파일 | PASS | 정식 v6, AIX 198,099바이트, 다시 내려받은 파일과 로컬 AIX 바이트·SHA-256 일치 |
+| Release 이벤트 자동 배포 | 실패 | [실행 50318277990](https://github.com/10000Je/aidoku-bookorbit-extension/actions/runs/50318277990): 환경 보호 규칙이 `v6` 태그 배포를 거부 |
+| 허용된 main 브랜치 수동 배포 | PASS | `gh workflow run pages.yml --ref main -f release_tag=v6`, [실행 50318304655](https://github.com/10000Je/aidoku-bookorbit-extension/actions/runs/50318304655)의 build·deploy 성공 |
+| 공개 소스 목록 | PASS | [index.min.json](https://10000je.github.io/aidoku-bookorbit-extension/index.min.json) HTTP 200 (313바이트), 목록 이름 `BookOrbit Sources`, 소스 이름 `BookOrbit`, version=6, 기존 ID 유지 |
+| 공개 AIX·아이콘 | PASS | 각 URL HTTP 200, Pages AIX = v6 Release AIX = 검증된 로컬 AIX(198,099바이트), 공개 아이콘 = 패키지 내부 아이콘(3,399바이트) |
+
 ## 버전 5 직접 실행 결과
 
 표시 이름은 `BookOrbit`, 소스 목록 이름은 `BookOrbit Sources`다. 기존 설치와 설정을 유지하도록 소스 ID `ko.bookorbitprivate`는 바꾸지 않았다. 기존 고정 SDK `ae6485e`와 BookOrbit `v3.8.0 (450c18e)`의 라이브러리 검색 계약을 재사용하며 새 API는 추가하지 않았다.
